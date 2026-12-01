@@ -14,12 +14,13 @@ async function nouveauChat() {
 nouveauChat();
 
 
-// Tableau qui contient les chats aimés
-const likes = [];
+
 
 
 // Bouton passer
 document.getElementById("non").onclick = nouveauChat;
+
+
 
 
 // Bouton aimer
@@ -27,6 +28,16 @@ document.getElementById("oui").onclick = () => {
 
     likes.push(document.getElementById("chat").src);
 
+    afficherFavoris();
     nouveauChat();
 
 };
+
+const likes = JSON.parse(localStorage.getItem("likes")) || [];
+
+document.getElementById("oui").onclick = () => {
+  likes.push(document.getElementById("chat").src);
+  localStorage.setItem("likes", JSON.stringify(likes));
+  nouveauChat();
+};
+
