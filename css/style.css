@@ -294,6 +294,8 @@ button:hover {
 .carte-chat button {
     margin-top: 12px;
     background-color: #e58b65;
+    border-color: #e58b65;
+    border-radius: 20px;
     color: white;
     width: 100%;
 }
@@ -338,4 +340,5 @@ button:hover {
     border-radius: 18px;
     padding: 7px;
 }
+
 
