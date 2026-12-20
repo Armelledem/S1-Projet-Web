@@ -28,39 +28,62 @@
         </nav>
     </header>
 
+
+
+
+
+
     <main>
-        <h2>Découvre les chats</h2>
+    <h2>Découvre ton futur compagnon ❤️</h2>
 
-        <div id="favoris"></div>
+    <!-- Carte de profil du chat -->
+    <section id="cat-container">
 
+        <!-- Photo du chat -->
+        <div class="photo-chat">
+            <img id="chat" alt="Chat à adopter">
 
-
-
-        <!-- Section pour découvrir un chat -->
-        <section id="cat-container">
-
-            <img id="chat" alt="Un chat à découvrir">
-
-            <div id="chat-infos">
-                <h3 id="race-chat"></h3>
-                <p id="origine-chat"></p>
-                <p id="caractere-chat"></p>
-                <p id="esperance-chat"></p>
-                <p id="description-chat"></p>
-            </div>
-
-        </section>
-
-
-
-        <div class="actions">
-            <button id="non">👎 Passer</button>
-            <button id="oui">❤️ J'aime</button>
+            <span class="badge-adoption">À adopter</span>
         </div>
 
 
-        
+
+        <!-- Informations du chat -->
+        <div id="chat-infos">
+
+            <div class="nom-chat">
+                <h3 id="prenom-chat">Mochi</h3>
+                <span id="age-chat">2 ans</span>
+            </div>
+
+            <p id="race-chat"></p>
+            <p id="origine-chat"></p>
+            <p id="esperance-chat"></p>
+
+
+            <div id="caracteristiques">
+                <p id="caractere-chat"></p>
+            </div>
+
+            <p id="description-chat"></p>
+
+        </div>
+
+    </section>
+
+    <!-- Boutons de swipe -->
+    <div class="actions">
+        <button id="non">✕</button>
+        <button id="oui">♥</button>
+    </div>
+
     </main>
+
+
+
+
+
+
 
     <script src="js/swipe.js"></script>
 

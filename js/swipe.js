@@ -12,6 +12,26 @@ const caractereChat = document.getElementById("caractere-chat");
 const esperanceChat = document.getElementById("esperance-chat");
 const descriptionChat = document.getElementById("description-chat");
 
+// recup du prenom et de l'age
+const prenomChat = document.getElementById("prenom-chat");
+const ageChat = document.getElementById("age-chat");
+
+
+// liste des prenoms possibles
+const prenoms = [
+    "Mochi", "Simba", "Nala", "Luna", "Cookie",
+    "Milo", "Chaussette", "Pixel", "Mimi", "Pistache",
+    "Nougat", "Sushi", "Choupette", "Biscuit", "Oreo",
+    "Plume", "Caramel", "Tigrou", "Moka", "Réglisse",
+    "Peluche", "Pompon", "Cannelle", "Praline", "Vanille",
+    "Bounty", "Nugget", "Panda", "Gizmo", "Oscar",
+    "Léo", "Charlie", "Félix", "Tao", "Yuki",
+    "Kira", "Rio", "Sacha", "Mango", "Kiwi",
+    "Flocon", "Nuage", "Gribouille", "Pacha", "Bambou",
+    "Chester", "Salem", "Merlin", "Gaston", "Poppy",
+    "Litchi", "Tiramisu", "Pimousse", "Tofu", "Ravioli"
+];
+
 
 
 
@@ -58,10 +78,23 @@ async function nouveauChat() {
 
 
 
-        // On récupère l'URL et on affiche la photo
+
+
+        
+
+        // on récupère l'URL et on affiche la photo
         chatActuel = donnees[0].url;
         chat.src = chatActuel;
         chat.alt = "Chat à découvrir";
+
+        // attribue un prenom et un age aleatoires
+        const prenom = prenoms[Math.floor(Math.random() * prenoms.length)];
+        const age = Math.floor(Math.random() * 12) + 1;
+
+        prenomChat.textContent = prenom;
+        ageChat.textContent = age + " ans";
+
+
 
 
 
