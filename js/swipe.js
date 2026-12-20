@@ -44,6 +44,9 @@ let chatActuel = "";
 // chat en cours de chargement ?
 let chargement = false;
 
+// infos du chat
+let infosActuelles = null;
+
 
 // recup un nouveau chat
 async function nouveauChat() {
@@ -56,6 +59,7 @@ async function nouveauChat() {
     chargement = true;
     boutonOui.disabled = true;
     boutonNon.disabled = true;
+
 
     try {
 
@@ -80,12 +84,13 @@ async function nouveauChat() {
 
 
 
-        
 
         // on récupère l'URL et on affiche la photo
         chatActuel = donnees[0].url;
         chat.src = chatActuel;
         chat.alt = "Chat à découvrir";
+        infosActuelles = null;
+
 
         // attribue un prenom et un age aleatoires
         const prenom = prenoms[Math.floor(Math.random() * prenoms.length)];
@@ -106,6 +111,18 @@ async function nouveauChat() {
             console.log("Pas de race disponible pour cette photo");
             return;
         }
+
+        // On garde en mémoire les informations du chat
+        infosActuelles = {
+            url: chatActuel,
+            prenom: prenom,
+            age: age,
+            race: race.name,
+            origine: race.origin,
+            caractere: race.temperament,
+            esperance: race.life_span,
+            description: race.description
+        };
 
 
         
@@ -160,18 +177,14 @@ boutonNon.addEventListener("click", () => {
 boutonOui.addEventListener("click", () => {
 
     // bien affiché
-    if (chatActuel === "" || chargement) {
+    if (chatActuel === "" || chargement || !infosActuelles) {
         return;
     }
 
     // verif du chat pas déjà dans favori
-    if (!likes.includes(chatActuel)) {
-
-        likes.push(chatActuel);
-
-        // On sauvegarde les favoris
+    if (!likes.some((c) => c.url === chatActuel)) {
+        likes.push(infosActuelles);
         localStorage.setItem("likes", JSON.stringify(likes));
-
     }
 
     // chat suivant

@@ -1,64 +1,92 @@
 
 // recup les favoris depuis le localStorage
-let likes = JSON.parse(localStorage.getItem("likes")) || [];
+let likes = (JSON.parse(localStorage.getItem("likes")) || []).filter((c) => typeof c === "object");
 
 const conteneur = document.getElementById("favoris");
+const panneau = document.getElementById("details");
 
 
-// affichage des favoris
+// Affichage des favoris
 function afficherFavoris() {
 
-    // vide le conteneur avant de le remplir
     conteneur.innerHTML = "";
 
-    // si aucun favori
     if (likes.length === 0) {
-
         conteneur.textContent = "Tu n'as pas encore de favoris.";
         return;
-
     }
 
-    // parcours tous les chats favoris et les affiche
-    likes.forEach((url) => {
+    // chaque élément est maintenant un objet "chat", plus une simple URL
+    likes.forEach((chat) => {
 
-        // carte cree pour chaque chat
         const carte = document.createElement("div");
         carte.classList.add("carte-chat");
 
-        // on cree l'image
         const img = document.createElement("img");
-        img.src = url;
+        img.src = chat.url;                      // on prend l'URL dans l'objet
         img.alt = "Chat dans mes favoris";
 
-        // bouton pour supprimer
+        // NOUVEAU : bouton pour voir les détails
+        const boutonDetails = document.createElement("button");
+        boutonDetails.textContent = "Voir plus de détails";
+        boutonDetails.addEventListener("click", () => {
+            afficherDetails(chat);
+        });
+
         const bouton = document.createElement("button");
         bouton.textContent = "Retirer des favoris";
 
-        // quand on clique :
         bouton.addEventListener("click", () => {
 
-            // retire le chat
-            likes = likes.filter((like) => like !== url);
+            // on compare les URLs des objets
+            likes = likes.filter((like) => like.url !== chat.url);
 
-            // maj du localStorage
             localStorage.setItem("likes", JSON.stringify(likes));
 
-            // actualise l'affichage
-            afficherFavoris();
+            // si on retire le chat affiché dans le panneau, on le ferme
+            if (!panneau.hidden && document.getElementById("details-photo").src === chat.url) {
+                panneau.hidden = true;
+            }
 
+            afficherFavoris();
         });
 
-        // ajoute l'elem a la carte
         carte.appendChild(img);
+        carte.appendChild(boutonDetails);
         carte.appendChild(bouton);
 
-        //  ajoute la carte au conteneur
         conteneur.appendChild(carte);
-
     });
-
 }
+
+
+
+function afficherDetails(chat) {
+    document.getElementById("details-photo").src = chat.url;
+    document.getElementById("details-prenom").textContent = chat.prenom + ", " + chat.age + " ans";
+    document.getElementById("details-race").textContent = chat.race;
+    document.getElementById("details-origine").textContent = "Origine : " + chat.origine;
+    document.getElementById("details-caractere").textContent = "Caractère : " + chat.caractere;
+    document.getElementById("details-esperance").textContent = "Espérance de vie : " + chat.esperance + " ans";
+    document.getElementById("details-description").textContent = chat.description;
+    panneau.hidden = false;
+}
+
+likes.forEach((chat) => {
+    const carte = document.createElement("div");
+
+    const img = document.createElement("img");
+    img.src = chat.url;
+    img.width = 100;
+
+    const bouton = document.createElement("button");
+    bouton.textContent = "Voir plus de détails";
+    bouton.addEventListener("click", () => afficherDetails(chat));
+
+    carte.append(img, bouton);
+    conteneur.appendChild(carte);
+});
+
 
 
 // affiche les favoris

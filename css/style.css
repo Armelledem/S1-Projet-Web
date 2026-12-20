@@ -290,6 +290,23 @@ button:hover {
     border-radius: 10px;
 }
 
+.page 
+{ 
+    display: flex; 
+    gap: 20px; 
+}
+
+#details 
+{ 
+    width: 40%; 
+}
+
+#details img 
+{ 
+    width: 100%; 
+    border-radius: 12px; 
+}
+
 /* Bouton retirer */
 .carte-chat button {
     margin-top: 12px;
