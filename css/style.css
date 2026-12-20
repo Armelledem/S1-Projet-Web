@@ -330,3 +330,12 @@ button:hover {
     margin: 10px 0;
 }
 
+#autre-race {
+    background-color: #e58b65;
+    color: white;
+    font-size: 13px;
+    border-color: #e58b65;
+    border-radius: 18px;
+    padding: 7px;
+}
+
