@@ -374,3 +374,177 @@ button:hover {
 }
 
 
+
+
+
+
+
+
+
+/* bouton de contact */
+.contact-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #e58b65;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s;
+}
+
+.contact-button:hover {
+    background-color: #d47752;
+}
+
+
+
+
+
+
+
+
+
+/* bouton de contact */
+.contact-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #e58b65;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* fenetre de contact */
+#fenetre-contact {
+    display: none;
+    position: fixed;
+    bottom: 85px;
+    right: 20px;
+    width: 320px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+#fenetre-contact h3 {
+    margin-top: 0;
+    color: #e58b65;
+}
+
+/* champs du formulaire */
+#form-contact input,
+#form-contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+#form-contact textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* boutons du formulaire */
+#form-contact button,
+#fermer-contact {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#form-contact button {
+    background-color: #e58b65;
+    color: white;
+}
+
+#fermer-contact {
+    background-color: #f3eee9;
+    color: #555;
+    margin-top: 10px;
+}
+
+
+
+
+
+
+
+
+/* presentation du site */
+#presentation {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 20px;
+    line-height: 1.7;
+}
+
+#presentation h2,
+#presentation h3 {
+    color: #e58b65;
+}
+
+#presentation p {
+    text-align: justify;
+}
+
+
+
+
+
+
+
+
+/* chiffres sur l'adoption */
+#chiffres {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.grille-chiffres {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.chiffre {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.chiffre h3 {
+    color: #e58b65;
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.source-chiffres {
+    font-size: 12px !important;
+    color: #888 !important;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .grille-chiffres {
+        grid-template-columns: 1fr;
+    }
+}

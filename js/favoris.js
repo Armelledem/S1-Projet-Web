@@ -72,20 +72,6 @@ function afficherDetails(chat) {
     panneau.hidden = false;
 }
 
-likes.forEach((chat) => {
-    const carte = document.createElement("div");
-
-    const img = document.createElement("img");
-    img.src = chat.url;
-    img.width = 100;
-
-    const bouton = document.createElement("button");
-    bouton.textContent = "Voir plus de détails";
-    bouton.addEventListener("click", () => afficherDetails(chat));
-
-    carte.append(img, bouton);
-    conteneur.appendChild(carte);
-});
 
 
 

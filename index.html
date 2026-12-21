@@ -1,36 +1,162 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-    
-    
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catinder - Accueil</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
+
+
+
+
+
+
 <body>
-
-
 
     <header>
         <h1>Catinder</h1>
 
-        <nav>
-            <a href="index.html">Accueil</a>
+        <nav aria-label="Navigation principale">
+            <a href="index.html" aria-current="page">Accueil</a>
             <a href="swipe.html">Découvrir</a>
             <a href="favoris.html">Favoris</a>
         </nav>
-
     </header>
 
 
 
     <main>
-        <h2>Bienvenue sur Catinder !</h2>
-        <p>Découvre des chats et trouve ton compagnon préféré.</p>
 
-        <a href="swipe.html" class="button">Découvre ton futur chat</a>
+        <section id="accueil">
+            <h2>Bienvenue sur Catinder !</h2>
+            <p>Découvre des chats et trouve ton compagnon préféré.</p>
+            <a href="swipe.html" class="button">Découvre ton futur chat</a>
+        </section>
+
+
+
+
+
+
+        <!-- présentation du concept -->
+        <section id="presentation">
+
+            <h2>Et si tu trouvais ton futur compagnon ? 🐱</h2>
+
+            <p>
+                Catinder est un <strong>site fictif</strong> imaginé pour faire
+                découvrir les chats et donner envie de leur offrir un foyer.
+                Le principe est simple : découvre différents profils, apprends-en
+                plus sur les races et ajoute tes chats préférés à tes favoris !
+            </p>
+
+            <h3>Pourquoi adopter un chat ?</h3>
+
+            <p>
+                Adopter un chat, c'est lui offrir une seconde chance et un
+                <strong>foyer où il pourra se sentir en sécurité</strong>.
+                C'est aussi accueillir un compagnon avec sa propre personnalité
+                et ses petites habitudes. Mais adopter est un
+                <strong>engagement sur plusieurs années</strong> qui demande
+                du temps, de l'attention et des responsabilités.
+            </p>
+
+            <h3>Un projet fictif</h3>
+
+            <p>
+                Catinder est un <strong>projet étudiant</strong> réalisé dans
+                le cadre de notre cours de programmation web à l'IMAC.
+                Les profils présentés sont fictifs et les photos ainsi que
+                les informations sur les races proviennent de
+                <strong>TheCatAPI</strong>. Le site ne propose donc pas de
+                véritables annonces d'adoption.
+            </p>
+
+        </section>
+
+
+
+
+
+
+        <!-- chiffres sur l'adoption -->
+        <section id="chiffres">
+
+            <h2>L'adoption en quelques chiffres 🐾</h2>
+
+            <p>
+                Derrière chaque chiffre, des animaux qui attendent
+                une seconde chance. Voici quelques données sur
+                l'abandon et l'adoption en France.
+            </p>
+
+            <div class="grille-chiffres">
+
+                <article class="chiffre">
+                    <h3>391 000</h3>
+                    <p>
+                        Chats et chiens accueillis après abandon
+                        en 2025 en France.
+                    </p>
+                </article>
+
+                <article class="chiffre">
+                    <h3>42 373</h3>
+                    <p>
+                        Animaux recueillis par la SPA en 2025.
+                    </p>
+                </article>
+
+                <article class="chiffre">
+                    <h3>25 620</h3>
+                    <p>
+                        Chats adoptés à la SPA en 2025.
+                    </p>
+                </article>
+
+                <article class="chiffre">
+                    <h3>38 000+</h3>
+                    <p>
+                        Prises en charge refusées par des associations
+                        faute de places en 2024.
+                    </p>
+                </article>
+
+            </div>
+
+            <p class="source-chiffres">
+                Sources : SPA et Fondation Affinity, étude nationale
+                2026 ; bilan d'activité SPA 2025.
+            </p>
+
+        </section>
+
+
+
+
+
+
+
+
+        <!-- section pour découvrir une race de chat -->
+        <section id="race-section">
+
+            <h2>Le saviez-vous ? 🐾</h2>
+
+            <div id="race-container" aria-live="polite">
+                <p>Chargement d'une race...</p>
+            </div>
+
+            <button type="button" id="autre-race">
+                Découvrir une autre race
+            </button>
+
+        </section>
+
     </main>
 
 
@@ -40,23 +166,46 @@
 
 
 
-    <!-- section pour découvrir une race de chat -->
-    <section id="race-section">
+    <!-- bouton pour ouvrir le contact -->
+    <button
+        type="button"
+        id="ouvrir-contact"
+        class="contact-button"
+        aria-controls="fenetre-contact"
+        aria-expanded="false">
+        Nous contacter
+    </button>
 
-        <h2>Le saviez-vous ? 🐾</h2>
+    <!-- fenetre de contact -->
+    <div id="fenetre-contact">
+        <h2>Nous contacter</h2>
 
-        <div id="race-container">
-            <p>Chargement d'une race...</p>
-        </div>
+        <form id="form-contact">
 
-        <button id="autre-race">Découvrir une autre race</button>
+            <label for="objet">Objet</label>
+            <input type="text" id="objet" name="objet" required>
 
-    </section>
+            <label for="email">Ton adresse mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Ton message</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button type="submit">Envoyer</button>
+
+        </form>
+
+        <button type="button" id="fermer-contact">Fermer</button>
+
+
+
+
+
+        
+    </div>
 
     <script src="js/accueil.js"></script>
-
-
-
+    <script src="js/contact.js"></script>
 
 </body>
 </html>

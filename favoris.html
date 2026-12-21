@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -48,6 +49,38 @@
     </main>
 
     <script src="js/favoris.js"></script>
+
+
+
+    
+        <!-- bouton pour ouvrir le contact -->
+    <button id="ouvrir-contact" class="contact-button">
+         Nous contacter
+    </button>
+
+    <!-- fenetre de contact -->
+    <div id="fenetre-contact">
+        <h3>Nous contacter</h3>
+
+        <form id="form-contact">
+
+            <label for="objet">Objet</label>
+            <input type="text" id="objet" name="objet" required>
+
+            <label for="email">Ton adresse mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Ton message</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button type="submit">Envoyer</button>
+
+        </form>
+
+        <button id="fermer-contact">Fermer</button>
+    </div>
+
+    <script src="js/contact.js"></script>
 
 </body>
 </html>
