@@ -65,10 +65,6 @@ main {
     flex: 1;
     text-align: center;
     padding: 40px 20px;
-
-
-    text-align: center;
-    padding: 40px 20px;
 }
 
 main h2 {
@@ -239,14 +235,8 @@ button:hover {
         font-size: 24px;
     }
 
-    /* #cat-container img {
-    width: 100%;
-    max-width: 280px;
-    height: 280px;
-    } */
 
-
-        #cat-container {
+    #cat-container {
         max-width: 100%;
     }
 
@@ -264,50 +254,7 @@ button:hover {
 
 
 
-
-/* Liste des favoris sous petite carte */
-#favoris {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin-top: 30px;
-}
-
-/* Carte d'un chat */
-.carte-chat {
-    background-color: white;
-    padding: 15px;
-    border-radius: 15px;
-    width: 220px;
-}
-
-/* Image dans les favoris */
-.carte-chat img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.page 
-{ 
-    display: flex; 
-    gap: 20px; 
-}
-
-#details 
-{ 
-    width: 40%; 
-}
-
-#details img 
-{ 
-    width: 100%; 
-    border-radius: 12px; 
-}
-
-/* Bouton retirer */
+/* Bouton retirer des favoris (page favoris)*/
 .carte-chat button {
     margin-top: 12px;
     background-color: #e58b65;
@@ -320,6 +267,73 @@ button:hover {
 .carte-chat button:hover {
     background-color: #d47752;
 }
+
+/* Panneau de détails : photo + texte côte à côte si la place le permet */
+#details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    align-items: center;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 20px;
+}
+
+#details[hidden] {
+    display: none;
+}
+
+#details img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.infos {
+    text-align: left;
+    min-width: 0;
+}
+
+/* Grille des favoris, centrée */
+#favoris {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto 0;
+}
+
+.carte-chat {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+    min-width: 0;
+}
+
+.carte-chat img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
