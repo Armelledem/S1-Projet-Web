@@ -42,7 +42,5 @@ Catinder/
     └── contact.js
 ```
 
-Pour lancer le site, on lance dans le navigateur l'URL 
-https://armelledem.github.io/S1-Projet-Web/ et non le fichier index.html pour pouvoir enregistrer nos chats favoris.
 
 
