@@ -178,7 +178,7 @@ main p {
 
 
 
-
+/* PAGE SWIPE */
 
 /* boutons de swipe */
 .actions {
@@ -195,6 +195,7 @@ main p {
     font-size: 28px;
     background-color: white;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s ease;
 }
 
 button:hover {
@@ -251,7 +252,7 @@ button:hover {
 
 
 
-
+/* Page Favoris */
 
 
 /* Bouton retirer des favoris (page favoris)*/
@@ -336,7 +337,7 @@ button:hover {
 
 
 
-
+/* Page d'Accueil */
 
 
 
