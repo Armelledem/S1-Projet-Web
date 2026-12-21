@@ -15,10 +15,10 @@ Le concept est assez simple : c'est un tinder avec des chats! Le but est de pouv
 Il est composé de trois pages :
 
 - **Accueil** : on y présente le projet, quelques chiffres sur l'adoption et une petite rubrique pour découvrir des races de chats.
-- **Découvrir** : on peut faire défiler des profils de chats et ajouter ceux qu'on aime à ses favoris.
-- **Favoris** : on retrouve les chats qu'on a sélectionnés et leurs informations.
+- **Découvrir** : on peut faire défiler des profils de chats et ajouter ceux qu'on aime à ses favoris
+- **Favoris** : on retrouve les chats qu'on a sélectionnés et leurs informations
 
-Il y a aussi un petit formulaire de contact accessible depuis chaque page.
+Il y a aussi un petit formulaire de contact accessible depuis chaque page
 
 ## Comment ça fonctionne ?
 
@@ -44,6 +44,5 @@ Catinder/
 
 ## Pour lancer le site
 
-Il suffit d'ouvrir `index.html` dans un navigateur. Il faut simplement une connexion Internet pour charger les données de l'API.
+Il suffit d'ouvrir `index.html` dans un navigateur. Il faut simplement une connexion Internet pour charger les données de l'API
 
-Petite précision : les profils sont fictifs, les prénoms et les âges sont générés aléatoirement. 
